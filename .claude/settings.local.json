@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod:*)",
+      "Bash(docker compose:*)",
+      "Bash(cd:*)"
+    ]
+  }
+}

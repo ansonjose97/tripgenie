@@ -1,0 +1,51 @@
+Build a full-stack portfolio project called "TripGenie" — an AI-powered package-holiday 
+recommendation and comparison platform. This is a personal project to demonstrate 
+full-stack + generative-AI engineering skills for a travel-tech company. Build it 
+end-to-end, production-minded, with the philosophy "you build it, you run it."
+
+## Domain
+A user describes a trip in natural language ("warm beach in October, under 1500€, 
+direct flight from Stuttgart, good for families"). The system parses intent with an 
+LLM, retrieves matching holiday packages via RAG over a seeded package dataset, ranks 
+them, and returns a comparison view with explanations of why each package fits.
+
+## Tech stack (match these exactly)
+- Backend: Go (idiomatic, clean architecture — handlers / services / repositories). 
+  REST API with fast response times.
+- Frontend: React + TypeScript (strict), Vite. Responsive, high-performance UI with a 
+  comparison table and a chat-style search input.
+- AI layer: 
+  - LLM integration for intent parsing and natural-language explanations (use an 
+    abstraction interface so the provider is swappable; include a mock/local provider 
+    so it runs without API keys).
+  - RAG: embed the seeded package dataset, store vectors, retrieve top-k matches by 
+    similarity, and ground the LLM responses in retrieved data.
+  - MCP: expose the package-search capability as an MCP server/tool so an LLM client 
+    can call it. Document what MCP is and why it's used here.
+- Data: PostgreSQL for package + booking metadata. Seed script with ~200 realistic 
+  holiday packages.
+
+## Quality & operations (this is a "you code it, you run it" project)
+- CI/CD: GitHub Actions — lint, typecheck, unit + integration tests, build on every PR.
+- Testing: Go unit + integration tests (table-driven); React component tests (Vitest + 
+  React Testing Library) with mocked APIs (MSW).
+- Linting/formatting: golangci-lint + gofmt; ESLint + Prettier.
+- Observability: structured JSON logging, /health and /metrics (Prometheus-style) 
+  endpoints, request tracing/latency logging.
+- Performance: caching of retrieval results, fast API responses, scalable architecture 
+  notes.
+- Docker: multi-stage Dockerfiles for frontend, backend, and a docker-compose that 
+  brings up the whole stack (frontend, Go API, Postgres, MCP server).
+
+## Deliverables
+- A monorepo with clear structure (frontend/, backend/, mcp-server/, docs/).
+- A README that explains: what it does, architecture diagram (ASCII is fine), the RAG 
+  pipeline, the MCP integration, every major design decision and trade-off, how to run 
+  it locally, and what I'd change at scale.
+- A docs/ARCHITECTURE.md with the request lifecycle and data flow.
+- Everything must run locally with one `docker compose up` and work without external 
+  API keys (mock LLM provider as default, real provider behind an env var).
+
+Start by laying out the repo structure and the README/architecture, then build the 
+backend, then the AI/RAG/MCP layer, then the frontend, then CI and Docker. Explain 
+each major decision as you go so I can defend it in an interview.
